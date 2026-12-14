@@ -1,0 +1,106 @@
+.chapter-panel {
+  position: absolute;
+  z-index: 5;
+  inset: 12px;
+  width: min(32rem, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  margin: auto;
+  padding: clamp(16px, 4vw, 26px);
+  background: var(--paper-card, #fbf6ea);
+  border: 2px solid var(--ink, #16243c);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(22, 36, 60, 0.25);
+  touch-action: pan-y;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity var(--dur-mid, 240ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    translate var(--dur-mid, 240ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@starting-style {
+  .chapter-panel {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.chapter-panel[data-closing] {
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+}
+
+.chapter-panel__title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.35rem, 5vw, 1.7rem);
+  font-weight: 400;
+}
+
+.chapter-panel__intro {
+  margin: 0 0 0.9rem;
+  color: var(--ink-soft, #43566f);
+}
+
+.chapter-panel__choice {
+  display: block;
+  width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  background: transparent;
+  border: 1px solid var(--rule, #d8c9a8);
+  border-radius: 5px;
+  color: var(--ink, #16243c);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--dur-fast, 150ms) var(--ease-std, ease),
+    border-color var(--dur-fast, 150ms) var(--ease-std, ease);
+}
+
+.chapter-panel__choice:hover {
+  border-color: var(--teal, #0e6f73);
+  background: var(--teal-wash, #dfecea);
+}
+
+.chapter-panel__choice:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-panel {
+    translate: none;
+    transition: opacity var(--dur-fast, 150ms) ease;
+  }
+  .chapter-panel__choice:active {
+    transform: none;
+  }
+}
+
+.chapter-panel__lessons {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.chapter-panel__close {
+  float: right;
+  padding: 0.25rem 0.55rem;
+  background: transparent;
+  border: 1px solid var(--rule, #d8c9a8);
+  border-radius: 4px;
+  color: var(--ink-soft, #43566f);
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .chapter-panel {
+    inset: 8px;
+    width: calc(100% - 16px);
+    max-height: calc(100% - 16px);
+  }
+}

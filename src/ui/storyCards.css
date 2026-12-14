@@ -1,0 +1,97 @@
+/* Story cards, the end-day button and the side-action button. */
+.story-card {
+  position: absolute;
+  z-index: 6;
+  inset: 12px;
+  width: min(32rem, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  margin: auto;
+  height: fit-content;
+  padding: clamp(16px, 4vw, 26px);
+  background: var(--paper-card, #fbf6ea);
+  border: 2px solid var(--ink, #16243c);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(22, 36, 60, 0.25);
+  touch-action: pan-y;
+}
+.story-card__kicker {
+  margin: 0 0 0.2rem;
+  color: var(--teal, #0e6f73);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.story-card__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(1.3rem, 5vw, 1.65rem);
+  font-weight: 400;
+}
+.story-card__text { margin: 0 0 0.7rem; color: var(--ink, #16243c); }
+.story-card__list { margin: 0 0 0.8rem; padding-left: 1.2rem; color: var(--ink-soft, #43566f); }
+.story-card__note {
+  margin: 0 0 0.8rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--teal-wash, #dfecea);
+  border-radius: 5px;
+  color: var(--ink, #16243c);
+}
+.story-card__actions { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.6rem; }
+.story-card__next,
+.story-card__choice,
+.story-card__skip {
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 5px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.story-card__next {
+  background: var(--ink, #16243c);
+  border: 2px solid var(--ink, #16243c);
+  color: var(--paper-card, #fbf6ea);
+  text-align: center;
+}
+.story-card__choice {
+  background: transparent;
+  border: 1px solid var(--rule, #d8c9a8);
+  color: var(--ink, #16243c);
+}
+.story-card__choice:hover:not(:disabled) { border-color: var(--teal, #0e6f73); background: var(--teal-wash, #dfecea); }
+.story-card__choice:disabled { opacity: 0.55; cursor: not-allowed; }
+.story-card__hint { display: block; color: var(--ink-soft, #43566f); font-size: 0.85rem; }
+.story-card__skip {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-soft, #43566f);
+  text-align: center;
+  text-decoration: underline;
+}
+.story-card button:focus-visible,
+.town__side:focus-visible,
+#town-endday:focus-visible { outline: 3px solid var(--teal, #0e6f73); outline-offset: 2px; }
+
+/* The place action beside Talk: an errand, or ending the day at home. */
+.town__side {
+  position: absolute;
+  right: 18px;
+  bottom: 84px;
+  z-index: 2;
+  min-height: 44px;
+  background: var(--paper-card, #fbf6ea);
+  color: var(--ink, #16243c);
+  border: 2px solid var(--ink, #16243c);
+  cursor: pointer;
+}
+.town__side[hidden],
+.is-talking .town__side,
+.is-panel-open .town__side { display: none; }
+#town-endday { min-height: 44px; }
+.town__clock { font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .town__clock { display: block !important; }
+  .town__side { max-width: calc(100% - 156px); bottom: 76px; }
+}
+.journal__side { margin: 0.2rem 0; display: flex; justify-content: space-between; gap: 0.6rem; }

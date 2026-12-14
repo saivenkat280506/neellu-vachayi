@@ -1,0 +1,23 @@
+{
+  "name": "first-rupee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "First Rupee - start a small business in a flat 3D town.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

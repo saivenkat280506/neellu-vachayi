@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2e5ca" />
+    <title>Neellu Vachayi!</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="game" aria-label="Neellu Vachayi water carrying game">
+      <canvas id="world" aria-label="Hostel staircase game"></canvas>
+      <div class="grain"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-drop">●</span> NEELLU VACHAYI!</div>
+        <div class="clock"><span id="timer">03:00</span><small>LEFT</small></div>
+      </header>
+      <section class="mission">
+        <div class="eyebrow" id="floor-label">GROUND FLOOR · TAP</div>
+        <div class="mission-row"><strong id="instruction">Fill up. Easy does it.</strong></div>
+      </section>
+      <div class="tank-note"><span>ROOFTOP TANK · <i id="trip">TRIP 1</i></span><b id="delivered">0.0 / 90 L</b><div class="meter tank"><i id="tank-fill"></i></div></div>
+      <div class="water-card">
+        <div class="water-label"><span>YOUR POT</span><b id="pot-value">0%</b></div>
+        <div class="meter"><i id="meter-fill"></i></div>
+        <div class="sloshing" id="sloshing">WATER IS RESTING</div>
+      </div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="start-screen" id="start-screen">
+        <div class="start-card">
+          <div class="kicker">HOSTEL DUTY, AGAIN</div>
+          <h1>Neellu<br><em>Vachayi!</em></h1>
+          <p>The hostel motor is dead. Five days, one staircase, one pot.<br>Fill the rooftop tank before the boys revolt.</p>
+          <button id="start-button">START DAY 1 <span>↗</span></button>
+          <div class="day-row" id="day-row"></div>
+          <button class="share-button" id="reset-button">RESET PROGRESS</button>
+          <div class="start-hint">TOUCH: HOLD TO FILL · DRAG TO STEER · SWIPE UP TO RUSH<br>KEYS: SPACE TO FILL/WALK · ← → STEER · ↑ RUSH</div>
+        </div>
+      </div>
+      <div class="end-screen hidden" id="end-screen">
+        <div class="end-card" id="end-card">
+          <div class="kicker" id="end-kicker">DUTY COMPLETE</div>
+          <h2 id="end-title">Neellu vachayi!</h2>
+          <div class="end-score">Saved <span id="final-score">0</span> litres</div>
+          <p id="end-line">The tank appreciates your service.</p>
+          <div class="stars" id="end-stars"></div>
+          <button id="next-button">NEXT DAY <span>↗</span></button>
+          <button class="share-button" id="retry-button">RETRY THIS DAY ↻</button>
+          <button class="share-button" id="menu-button">ALL DAYS</button>
+        </div>
+      </div>
+      <div class="talk hidden" id="talk"><b id="talk-who"></b><p id="talk-line"></p><small>TAP / SPACE ▸</small></div>
+      <div class="night hidden" id="night"></div>
+      <div class="controls-hint" id="controls-hint">HOLD TO FILL <i>·</i> DRAG TO STEER <i>·</i> PUSH UP TO RUSH <i>·</i> LET GO TO SETTLE</div>
+      <div class="debug hidden" id="debug"></div>
+    </main>
+    <script type="module" src="./game.ts"></script>
+  </body>
+</html>
